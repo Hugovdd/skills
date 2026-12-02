@@ -32,6 +32,8 @@ Ticket-driven delivery: classify work, shape a plan, implement with TDD, review,
 | `ship`                               | Combine one parent job into one reviewed and verified PR using `gstack-ship`, then record a short reflection.        |
 | `afk`                                | Choose once what agents may run unattended, dispatch only those queues, and leave a return note.                     |
 | `research`                           | Investigate a question against high-trust primary sources and write findings into the repo.                          |
+| `altar-research-tool`                | Research how Altar should build an After Effects plug-in: competitors, reference behaviour, benchmarks, build handoff. |
+| `altar-plugin-launch-kit`            | Marketing page, docs, demo direction and example material for a built Altar plug-in, previewed as an Artifact. |
 | `wayfinder`                          | Map a large piece of work as investigation tickets and resolve them until the path is clear.                         |
 | `grilling`                           | Stress-test a plan or design by interviewing until decisions lock.                                                   |
 | `grill-with-docs`                    | Grill a plan against the domain model and update `CONTEXT.md` / ADRs as decisions crystallise.                       |

@@ -1,0 +1,185 @@
+---
+name: Altar Grain
+title: Free film grain that makes digital footage look shot on film
+metaTitle: Free Film Grain Plug-in for After Effects
+description: Free film grain for After Effects. Pick 35mm, 16mm or 8mm and your footage stops looking digital, from a 1080p proxy to a 4K render.
+order: 8
+poster: grain-poster.webp
+video: grain.mp4
+visibility: public
+---
+
+{/* Stills and film: Drive "Plug-in Promos/Altar Grain" (_Promo Kit/grain_stills_v01.jsx, comp "GRN Film"). On twos loop: comp "GRN Twos" (to build). Launch kit: altar-plugin-launch-kit dry run, 2 December 2026. */}
+
+Digital footage is too clean to feel like film. Altar Grain puts the texture back.
+
+## Drag the line
+
+One Altar Grain layer on each shot. Drag across to compare, ideally on a big screen.
+
+<Wipe
+  before="/plugins/grain/stills/01-kitchen-before.webp"
+  after="/plugins/grain/stills/01-kitchen-after.webp"
+  alt="A woman holding a steaming mug by a kitchen window, slatted light across her face, with and without grain."
+  caption="16mm."
+  width={1920}
+  height={1080}
+  priority
+/>
+
+<Wipe
+  before="/plugins/grain/stills/02-petrol-before.webp"
+  after="/plugins/grain/stills/02-petrol-after.webp"
+  alt="An old car under a petrol station canopy at night, orange light on wet asphalt, with and without grain."
+  caption="8mm."
+  width={1920}
+  height={1080}
+/>
+
+<Wipe
+  before="/plugins/grain/stills/03-motel-before.webp"
+  after="/plugins/grain/stills/03-motel-after.webp"
+  alt="A woman sitting at the edge of a lit motel pool under a purple dusk sky and palm trees, with and without grain."
+  caption="35mm Fine at 30%. The banding in the sky is gone."
+  width={1920}
+  height={1080}
+/>
+
+<Wipe
+  before="/plugins/grain/stills/04-night-drive-before.webp"
+  after="/plugins/grain/stills/04-night-drive-after.webp"
+  alt="A young man in a car at night, rain on the window and city lights blurred behind it, with and without grain."
+  caption="16mm."
+  width={1920}
+  height={1080}
+/>
+
+## Four gauges, one dropdown
+
+**35mm Fine**, **16mm**, **8mm** and **Digital**. Pick one and you're done. Change anything after and your values stay.
+
+<div className="not-prose mt-10 grid gap-x-6 gap-y-12 md:grid-cols-2">
+<div>
+<Figure className="mt-0" src="/images/docs/plugins/grain/grain-size.webp" alt="The same face three times with grain at Size 1.0, 1.5 and 2.0. The grain gets coarser and softer from left to right." width={840} height={220} />
+<h3 className="font-display mt-5 text-xl tracking-tight">Same look at 4K</h3>
+</div>
+<div>
+<Figure className="mt-0" src="/images/docs/plugins/grain/grain-response.webp" alt="A face with no grain, with even grain, and with grain kept out of the bright sky." width={840} height={372} />
+<h3 className="font-display mt-5 text-xl tracking-tight">Clean highlights</h3>
+</div>
+<div>
+<Figure className="mt-0" src="/images/docs/plugins/grain/grain-linear.webp" alt="Grey ramps with even grain in a standard, a linear and an HDR project, next to plain noise that piles up in the darks." width={840} height={304} />
+<h3 className="font-display mt-5 text-xl tracking-tight">Linear and HDR</h3>
+</div>
+<div>
+<Loop className="mt-0" src="/plugins/grain/features/twos.mp4" webm="/plugins/grain/features/twos.webm" poster="/plugins/grain/features/twos.webp" alt="A hand-drawn title animated on twos over a kitchen shot, with grain that changes in step with the drawings." width={960} height={540} />
+<h3 className="font-display mt-5 text-xl tracking-tight">On twos</h3>
+</div>
+</div>
+
+## How to add film grain in After Effects
+
+1. Add an adjustment layer above everything you want grained.
+2. Apply **Effect > Altar > Altar Grain**.
+3. Pick a **Preset**.
+
+Or ask your AI app [through Altar Bridge](/after-effects-mcp/): "fine 35mm grain over the whole comp, and keep it out of the highlights".
+
+## Simple on top, the rest folded away
+
+Four controls make the look. The [Altar Grain manual](/docs/plugins/grain/) explains the rest.
+
+<EffectControls
+  name="Altar Grain"
+  caption="Altar Grain in Effect Controls, at its defaults."
+  controls={[
+    { name: "Preset", value: { popup: "Custom" } },
+    { name: "Amount", value: "25.0%" },
+    { name: "Size", value: "1.00" },
+    { name: "Color", value: "20.0%" },
+    { group: "Tone & Channels", controls: [
+      { name: "Shadows", value: "70.0%" },
+      { name: "Midtones", value: "100.0%" },
+      { name: "Highlights", value: "35.0%" },
+      { name: "Red", value: "100.0%" },
+      { name: "Green", value: "100.0%" },
+      { name: "Blue", value: "100.0%" },
+    ] },
+    { name: "Speed", value: { popup: "Comp Frame Rate" } },
+    { name: "Custom Rate", value: "12.000" },
+    { name: "Seed", value: "0" },
+    { name: "View", value: { popup: "Result" } },
+    { name: "Working Space", value: { popup: "Gamma" } },
+  ]}
+/>
+
+## Altar Grain vs Add Grain and other grain plug-ins
+
+How Altar Grain compares with After Effects' own Add Grain and the grain plug-ins people reach for.
+
+<FeatureMatrix
+  columns={["Altar Grain", "Add Grain", "Dehancer", "UltraGrain"]}
+  rows={[
+    { feature: "Film presets", icon: "shape", cells: [{ yes: "35, 16, 8mm" }, true, { yes: "Film stocks" }, { yes: "Preset browser" }] },
+    { feature: "Shadows to highlights", icon: "light", cells: [true, true, true, true] },
+    { feature: "Per-channel grain", icon: "dispersion", cells: [true, null, { no: "Chroma only" }, true] },
+    { feature: "Size follows resolution", icon: "magnify", cells: [true, null, null, { no: "Retune by hand" }] },
+    { feature: "Grain speed", icon: "speed", cells: [{ yes: "Twos, static, fps" }, null, null, null] },
+    { feature: "Seed", icon: "seed", cells: [true, null, null, true] },
+    { feature: "32 bpc HDR", icon: "depth", cells: [true, null, null, null] },
+    { feature: "Linear projects", icon: "live", cells: [true, null, null, null] },
+    { feature: "No GPU needed", icon: "gpu", cells: [true, true, { no: "Metal GPU" }, null] },
+    { feature: "Multi-Frame Rendering", icon: "mfr", cells: [true, null, null, { yes: "Suite-wide" }] },
+    { feature: "AI app setup", icon: "ai", cells: [true, false, false, false] },
+  ]}
+/>
+
+UltraGrain is part of Boris FX Sapphire. A dash means the product page doesn't say. Other products' details are from their product pages and Adobe's documentation in November 2026. Spot something out of date? [Tell us](/feedback/).
+
+## Good to know
+
+- A native After Effects effect, not a script or a preset stack.
+- After Effects 2025 or newer on macOS 12 or newer. Windows is coming.
+- After Effects only, not Premiere Pro.
+- 8, 16 and 32 bits per channel, Multi-Frame Rendering safe. At 32 bpc nothing clips.
+- Size follows the layer's height, so a look set on a 1080p proxy matches the 4K render.
+- Soft gaussian grain that lightens as much as it darkens, so the frame's brightness never moves.
+- Renders on the CPU, so it needs no particular GPU.
+- The same grain on every machine and every render.
+- Free, with every Altar install.
+
+## Worth knowing
+
+- Set **Working Space** to **Linear** yourself in a linear project. After Effects doesn't tell an effect which kind of project it's in.
+- On a layer smaller than the comp, such as a scaled plate or text, raise Size to match the grain on full-frame layers.
+- Size ignores pixel aspect, so anamorphic footage gets round grain.
+
+## Questions
+
+<Faq
+  items={[
+    { q: "Is Altar Grain free?", a: "Yes. Altar Grain comes with every Altar install, with no watermark and no paid tier." },
+    { q: "How do I add film grain in After Effects?", a: "Add an adjustment layer at the top of your comp, apply Effect > Altar > Altar Grain and pick a preset: 35mm Fine, 16mm, 8mm or Digital. Change Amount and Size from there." },
+    { q: "Why does my grain look different at 4K?", a: "Most grain effects measure size in pixels, so the same setting looks half as big on a 4K frame. Altar Grain measures Size against the layer's height, so the look holds at any resolution and in half and quarter resolution previews." },
+    { q: "Does it work in a linear or HDR project?", a: "Yes. Set Working Space to Linear and the grain looks as it does in a standard project. At 32 bpc it never clips values above white." },
+    { q: "Can I make the grain hold still or change on twos?", a: "Yes. Speed has Comp Frame Rate, On Twos, Static and Custom, where you set the number of new grains per second." },
+    { q: "Which versions of After Effects does it support?", a: "After Effects 2025 or newer on macOS 12 or newer. Windows is coming." },
+    { q: "Does it work in Premiere Pro?", a: "No. Altar Grain is an After Effects effect." },
+    { q: "Does it need a GPU?", a: "No. It renders on the CPU, and Multi-Frame Rendering spreads frames across your cores." },
+  ]}
+/>
+
+## Version history
+
+{/* TODO(release): name the Altar release Grain ships in. shortcut: written by hand from the plugins/grain commits; source it from CHANGELOG.md once Grain has released entries. */}
+
+### 20 November 2026
+
+- The final grain: soft, gaussian and the same on every machine, with no clipping at 32 bpc.
+- Presets: 35mm Fine, 16mm, 8mm and Digital.
+- Shadows, Midtones, Highlights and the channel sliders fold into a Tone & Channels group.
+- AI apps can add a grain layer to a comp.
+
+### 19 November 2026
+
+- First build: every control in place.

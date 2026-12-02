@@ -1,0 +1,112 @@
+---
+title: Altar Grain
+nav: Altar Grain
+description: Every control in Altar Grain, the free film grain effect that keeps its look at any resolution, in linear and HDR projects, plus how an AI app drives it.
+order: 10
+keywords: ["grain", "film grain", "noise", "add grain", "hdr grain", "linear workflow", "35mm", "16mm"]
+visibility: public
+---
+
+Altar Grain adds film grain to a layer. The same settings give the same grain at 1080p and 4K, in a standard project and a linear one, and it never clips bright footage.
+
+## Where to find it
+
+The Altar installer adds Grain. In After Effects it's under **Effect > Altar > Altar Grain**. If it's missing, run the Altar installer again and restart After Effects. Grain is free.
+
+## Set it up
+
+1. Add an adjustment layer above everything you want grained.
+2. Apply **Effect > Altar > Altar Grain** to it.
+3. Pick a **Preset**, or set **Amount** and **Size** yourself.
+
+Grain also works straight on a footage layer or a precomp.
+
+## Presets
+
+**Preset** at the top of the effect fills in Amount, Size, Color, the three tonal sliders and the three channel sliders in one undo step. Change any of those afterwards and Preset switches to **Custom**; your values stay. Speed, Seed, View and Working Space are left alone. Preset can't be keyframed.
+
+| Preset | Amount | Size | Color | Shadows | Midtones | Highlights | Red | Green | Blue |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 35mm Fine | 18% | 1.0 | 10% | 70% | 100% | 40% | 95% | 100% | 110% |
+| 16mm | 24% | 1.5 | 15% | 80% | 100% | 45% | 95% | 100% | 115% |
+| 8mm | 32% | 2.2 | 22% | 90% | 100% | 50% | 95% | 100% | 120% |
+| Digital | 18% | 1.0 | 5% | 100% | 50% | 15% | 100% | 100% | 100% |
+
+Smaller film gauges get larger, stronger and more colourful grain, with more in the blue layer. Digital is fine sensor noise: almost monochrome and mostly in the shadows.
+
+{/* TODO(#1107): the panel's "Add grain to comp" action is not built yet; add it here when it is. */}
+
+## Controls
+
+Every control except Preset can be keyframed. There is no custom UI.
+
+- **Preset**, default Custom. See [Presets](#presets).
+- **Amount**, default 25%. How strong the grain is. At 0 the layer passes through untouched, bit for bit.
+- **Size**, default 1. Size of the grain, relative to the layer's height. 1 is one pixel on a 1080 px high layer; below 1 it stays one pixel.
+- **Color**, default 20%. How much the grain differs between red, green and blue. 0% is monochrome.
+- **Tone & Channels**, closed by default. Open it for the finer balance:
+  - **Shadows**, **Midtones**, **Highlights**, default 70%, 100%, 35%. How much of Amount lands in each part of the tonal range.
+  - **Red**, **Green**, **Blue**, default 100% each. How much of Amount lands on each channel. Film is usually noisier in blue.
+- **Speed**, default Comp Frame Rate. How often the grain changes: every frame, **On Twos**, **Static**, or **Custom**.
+- **Custom Rate**, default 12. New grains per second when Speed is Custom.
+- **Seed**, default 0. Change it so two instances don't share the same grain.
+- **View**, default Result. **Grain Only** shows the grain on flat grey so you can judge it on its own.
+- **Working Space**, default Gamma. Set it to **Linear** in a linear project.
+
+## Recipes
+
+Each one is an Altar Grain adjustment layer and one set of values, at 1920 x 1080.
+
+- **Hide banding in a sky or gradient.** 35mm Fine, then Amount 30%. The grain breaks up the steps a smooth sky shows in 8 bpc.
+- **Super 8 home movie.** 8mm, with Speed **On Twos**.
+- **Stop-motion and hand-drawn.** 16mm, with Speed **On Twos**, so the grain changes with the drawings and holds between them.
+- **Paper texture that holds still.** Digital, Color 0%, Speed **Static**. After Effects caches it like a still.
+- **Clean titles over grained footage.** Put the Altar Grain layer below your title layers, so the picture gets grain and the type stays crisp.
+- **Matching grain on a scaled plate.** On a plate scaled to 50%, set Size to 2.0 to match the grain on full-frame layers.
+
+## Size follows the layer
+
+Size is measured against the height of the layer the effect is on, not in pixels. A look you set on a 1080p plate is the same look on a 4K plate, and half and quarter resolution previews match the full render. On a layer smaller than the comp, such as text or a scaled plate, raise Size to match the grain on full-frame layers.
+
+<Figure src="/images/docs/plugins/grain/grain-size.webp" alt="The same face three times with grain at Size 1.0, 1.5 and 2.0. The grain gets coarser and softer from left to right." caption="Size 1.0, 1.5 and 2.0 on a 1080p frame." width={840} height={220} />
+
+The grain is gaussian, so it has soft tails and none of the hard, even speckle of plain digital noise.
+
+## The same look in linear and HDR projects
+
+Add noise in a linear project and it piles up in the shadows and vanishes from the highlights. Grain works out the grain the way your display shows it, so a linear project looks like a standard one.
+
+<Figure src="/images/docs/plugins/grain/grain-linear.webp" alt="Four grey ramps with grain. The first three, a standard project, a linear project and a linear HDR project, carry even grain from dark to light. The fourth, plain noise added in a linear project, is very noisy in the darks and clean in the lights." caption="Grain on a grey ramp in three kinds of project, and what plainly adding noise does in a linear one." width={840} height={304} />
+
+- **Nothing clips.** At 32 bpc, values above 1.0 keep their detail and take grain like everything else. 8 and 16 bpc clip at black and white, as integer pixels must.
+- **Brightness stays put.** The grain lightens as many pixels as it darkens, so the average brightness of the frame doesn't move, whatever the Amount.
+- **Black still gets grain.** A black background isn't left clean while the subject is grainy.
+
+After Effects does not tell an effect whether the project is linear, so you do: set **Working Space** to **Linear** when Linearize Working Space is on or the OCIO working space is linear. Left on Gamma there, the grain is plain added noise.
+
+## Shadows, Midtones and Highlights
+
+Film shows most of its grain in the midtones and little in the highlights. The three sliders set that balance, and the Highlights value carries on for anything brighter than white.
+
+<Figure src="/images/docs/plugins/grain/grain-response.webp" alt="A face with no grain, with even grain, and with grain at Shadows 70, Midtones 100, Highlights 35, where the bright sky is cleaner. Below, two grey ramps show the same two settings." caption="Even grain against the default response. The sky and the bright end of the ramp stay cleaner." width={840} height={372} />
+
+Set all three to 100% for the same grain everywhere.
+
+## Rendering
+
+- 8, 16 and 32 bpc, multi-frame rendering safe. It runs on the CPU, so there's no GPU to fall back from.
+- The grain is the same on every machine and every render: it's worked out from the pixel position, the frame and the Seed, with nothing random at render time.
+- With Speed on Static, After Effects caches the frames as it would for any still effect.
+- Half and quarter resolution place the grain where full resolution does.
+
+## Driving it from an AI app
+
+A connected AI app can set Grain up for you through the Altar Bridge. Ask it in plain words, for example "add fine 35mm grain over the whole comp" or "make the grain coarser and keep it out of the highlights".
+
+It uses these Operations:
+
+- **read_grain** reads every control on the layer's Altar Grain. It changes nothing.
+- **set_grain** sets any of the controls, Preset included, in one call and one undo step.
+- **add_grain_layer** adds an adjustment layer named Altar Grain at the top of the comp with the effect on it, in one undo step. If the comp already has one, it selects that layer instead of adding a second.
+
+The AI app reads the full list of controls with `get_guide` and the `grain` topic.
