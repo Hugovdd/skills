@@ -1,0 +1,4 @@
+interface:
+  display_name: "Altar Plug-in Launch Kit"
+  short_description: "Marketing page, docs, demos and examples for an Altar plug-in, previewed first"
+  default_prompt: "Use $altar-plugin-launch-kit to produce the launch kit for this Altar plug-in and preview it as an Artifact."

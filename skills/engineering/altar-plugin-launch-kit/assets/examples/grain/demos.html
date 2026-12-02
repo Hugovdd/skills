@@ -1,0 +1,52 @@
+<div class="sheet">
+<h2>Demos and examples</h2>
+<p class="lede">Genre: <b>indie film</b>. Grain sells on skin, night light and smooth skies, so the demos are footage, not stages. Your redirect on 20 November (gorgeous before/after stills and a moody 3-5 s film) already put the page in this genre, so most of what ships stays.</p>
+
+<h3>Demo list</h3>
+<div class="tbl"><table>
+<thead><tr><th>Demo</th><th>Job it shows</th><th>Source</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Top film</td><td>The look, in motion</td><td>GRN Film, 5 s, three night shots (Higgsfield, 20 Nov)</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>Kitchen wipe</td><td>Grain on skin, window light kept clean</td><td>Higgsfield still</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>Petrol station wipe</td><td>8mm at night</td><td>Higgsfield still</td><td><span class="pill ask">Swap?</span> Chromatic Distortion now uses this world too</td></tr>
+<tr><td>Motel pool wipe</td><td>Banding in the sky gone</td><td>Higgsfield still</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>Night drive wipe</td><td>16mm on a dark frame</td><td>Higgsfield still</td><td><span class="pill ask">Swap?</span> third night frame of four</td></tr>
+<tr><td>Same look at 4K</td><td>Size follows resolution</td><td>Docs figure, existing</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>Clean highlights</td><td>Tone response</td><td>Docs figure, existing</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>Linear and HDR</td><td>Works in linear projects</td><td>Docs figure, existing</td><td><span class="pill go">Keep</span></td></tr>
+<tr><td>On twos</td><td>Grain that steps with stop-motion and hand-drawn work</td><td>New AE comp "GRN Twos": a hand-drawn title on twos over the kitchen still, 4 s loop</td><td><span class="pill ask">Build</span> no credits</td></tr>
+</tbody></table></div>
+
+<h3>New Higgsfield clips: my recommendation</h3>
+<p><b>Two new stills, yes. A new film, no.</b></p>
+<ul>
+<li><b>Why stills:</b> three of the four wipes are night or dusk, and the petrol station world now also carries the Chromatic Distortion page (its loops reuse the Grain film footage). Daylight skin and a clean blue sky show grain doing two jobs the page doesn't show yet: skin texture in sun, and grain on a bright daylight frame.</li>
+<li><b>Why no film:</b> the 5 s night film reads as indie and was finished at 1080p. A second film costs about 95 credits (480p draft 15, 1080p final 80) for a small gain.</li>
+<li><b>Cost:</b> 2 stills x 2.75 credits on <code>gpt_image_2_6</code> (high, 2k, 16:9) = 5.5 credits, plus a second pass if one misses. Nothing is generated until you say yes.</li>
+</ul>
+<p>Prompts, written with <code>scenecraft-v1</code> rules. Both ask for a clean plate, since the real Altar Grain goes on in AE:</p>
+<div class="prompt">1. Sunlit close-up of a woman in her thirties on a pebble beach in late afternoon, wind across her face, freckles and fine skin texture, warm backlight with soft flare, muted teal sea behind her out of focus. Clean, sharp digital capture: no film grain, no noise, no chromatic aberration, no vignette. 16:9.</div>
+<div class="prompt">2. A teenager riding a BMX across an empty concrete skatepark at midday, hard sun and short shadows, a wide smooth deep-blue sky filling the top half of the frame. Clean, sharp digital capture: no film grain, no noise, no chromatic aberration, no vignette. 16:9.</div>
+<p>They'd replace the petrol station (8mm) and night drive (16mm) wipes: the beach as 8mm for a home-movie feel, the skatepark as Digital. The page then shows all four gauges, one per wipe, where today 16mm appears twice and Digital never.</p>
+
+<h3>Example material plan</h3>
+<div class="tbl"><table>
+<thead><tr><th>Kind</th><th>Name</th><th>Values</th><th>Where it lives</th><th>Tried in AE</th></tr></thead>
+<tbody>
+<tr><td>Recipe</td><td>Hide banding in a sky</td><td>35mm Fine, Amount 30%</td><td>Docs, Recipes</td><td><span class="pill go">Yes</span> motel still</td></tr>
+<tr><td>Recipe</td><td>Super 8 home movie</td><td>8mm, Speed On Twos</td><td>Docs, Recipes</td><td><span class="pill ask">Not yet</span></td></tr>
+<tr><td>Recipe</td><td>Stop-motion and hand-drawn</td><td>16mm, Speed On Twos</td><td>Docs, Recipes</td><td><span class="pill ask">Not yet</span></td></tr>
+<tr><td>Recipe</td><td>Paper texture that holds still</td><td>Digital, Color 0%, Speed Static</td><td>Docs, Recipes</td><td><span class="pill ask">Not yet</span></td></tr>
+<tr><td>Recipe</td><td>Clean titles over grained footage</td><td>Grain layer below the titles</td><td>Docs, Recipes</td><td><span class="pill ask">Not yet</span></td></tr>
+<tr><td>Recipe</td><td>Matching grain on a scaled plate</td><td>Plate at 50%, Size 2.0</td><td>Docs, Recipes</td><td><span class="pill ask">Not yet</span></td></tr>
+<tr><td>Example comp</td><td>Gauge sheet</td><td>One still, four presets side by side</td><td>Drive <code>Plug-in Promos/Altar Grain/examples/grain looks v01/</code></td><td><span class="pill ask">To build</span></td></tr>
+<tr><td>Example comp</td><td>GRN Twos</td><td>Hand-drawn title on twos, 16mm</td><td>Same project; also the page's On twos loop</td><td><span class="pill ask">To build</span></td></tr>
+<tr><td>Preset candidate</td><td>Super 8, Stop-motion, Paper</td><td>As the recipes</td><td>Wave 1 built-ins (#1344), once the preset format (#1339) lands</td><td><span class="pill">Later</span></td></tr>
+</tbody></table></div>
+
+<h3>Not in this kit</h3>
+<ul>
+<li>The docs page still carries <code>TODO(#1107)</code> for the panel's "Add grain to comp" action. Left as it is.</li>
+<li>No altar-react PR was opened. After your OK: build GRN Twos and any approved stills, then the page and docs PRs through <code>altar-plugin-page</code>.</li>
+</ul>
+</div>
