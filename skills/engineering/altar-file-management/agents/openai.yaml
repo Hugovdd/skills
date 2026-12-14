@@ -1,0 +1,4 @@
+interface:
+  display_name: "Altar File Management"
+  short_description: "Organize and safely hand off Altar projects and media"
+  default_prompt: "Use $altar-file-management to organize Altar files, verify a cross-machine handoff, prepare a private review preview, or perform an evidence-based retention check."

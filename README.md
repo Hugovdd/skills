@@ -34,6 +34,7 @@ Ticket-driven delivery: classify work, shape a plan, implement with TDD, review,
 | `research`                           | Investigate a question against high-trust primary sources and write findings into the repo.                          |
 | `altar-research-tool`                | Research how Altar should build an After Effects plug-in: competitors, reference behaviour, benchmarks, build handoff. |
 | `altar-plugin-launch-kit`            | Marketing page, docs, demo direction and example material for a built Altar plug-in, previewed as an Artifact. |
+| `altar-file-management`             | Organize Altar projects and media across hosts, verify private review previews, and retain or clean up with evidence. |
 | `wayfinder`                          | Map a large piece of work as investigation tickets and resolve them until the path is clear.                         |
 | `grilling`                           | Stress-test a plan or design by interviewing until decisions lock.                                                   |
 | `grill-with-docs`                    | Grill a plan against the domain model and update `CONTEXT.md` / ADRs as decisions crystallise.                       |
