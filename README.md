@@ -45,6 +45,7 @@ Ticket-driven delivery: classify work, shape a plan, implement with TDD, review,
 | `tdd`                                | Test-first feature and bug work (red-green-refactor).                                                                |
 | `code-review-hugo`                   | Two-axis review of changes since a fixed point: Standards vs Spec.                                                   |
 | `thermo-nuclear-code-quality-review` | Strict maintainability review for abstraction quality, giant files, and spaghetti growth.                            |
+| `reverse-engineer-anything`          | Reverse engineer binaries, apps, web pages and runtimes with REA (bundled REA skill, synced per release).           |
 | `unslop`                             | Cut AI tells from any writing.                                                                                       |
 | `setup-matt-pocock-skills`           | Configure a repo for this workflow: issue tracker, route labels, domain docs, orchestrator policy.                   |
 
